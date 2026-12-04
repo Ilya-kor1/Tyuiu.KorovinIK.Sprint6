@@ -3,12 +3,12 @@ using Tyuiu.KorovinIK.Sprint6.Task0.V18.Lib;
 
 namespace Tyuiu.KorovinIK.Sprint6.Task0.V18
 {
-    public partial class FormMain : Form
+    public partial class FormMainAll_KIK : Form
     {
         private const int InputX = 3;
         private readonly DataService dataService = new();
 
-        public FormMain()
+        public FormMainAll_KIK()
         {
             InitializeComponent();
             textBoxX_KIK.Text = InputX.ToString(CultureInfo.CurrentCulture);

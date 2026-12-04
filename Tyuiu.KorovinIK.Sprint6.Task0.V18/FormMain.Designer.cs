@@ -1,6 +1,6 @@
 namespace Tyuiu.KorovinIK.Sprint6.Task0.V18
 {
-    partial class FormMain
+    partial class FormMainAll_KIK
     {
         /// <summary>
         ///  Required designer variable.
@@ -154,7 +154,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task0.V18
             buttonCalculate_KIK.Text = "Выполнить";
             buttonCalculate_KIK.Click += ButtonCalculate_KIK_Click;
             // 
-            // FormMain
+            // FormMainAll_KIK
             // 
             AcceptButton = buttonCalculate_KIK;
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -167,7 +167,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task0.V18
             Controls.Add(buttonCalculate_KIK);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            Name = "FormMain";
+            Name = "FormMainAll_KIK";
             Text = "Спринт 6 | Таск 0 | Вариант 18 | Коровин И. К.";
             Load += FormMain_Load;
             groupBoxCondition_KIK.ResumeLayout(false);
