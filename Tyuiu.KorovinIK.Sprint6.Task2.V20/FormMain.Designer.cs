@@ -197,6 +197,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task2.V20
             dataGridViewFunction_KIK.RowHeadersWidth = 62;
             dataGridViewFunction_KIK.Size = new Size(169, 371);
             dataGridViewFunction_KIK.TabIndex = 0;
+            dataGridViewFunction_KIK.CellContentClick += dataGridViewFunction_KIK_CellContentClick;
             // 
             // ColumnX_KIK
             // 

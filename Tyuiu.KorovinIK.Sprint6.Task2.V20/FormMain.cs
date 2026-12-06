@@ -70,5 +70,10 @@ namespace Tyuiu.KorovinIK.Sprint6.Task2.V20
         {
             buttonCalculate_KIK.BackColor = Color.Red;
         }
+
+        private void dataGridViewFunction_KIK_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
