@@ -176,6 +176,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task2.V20
             chartFunction_KIK.Series.Add(series1);
             chartFunction_KIK.Size = new Size(480, 405);
             chartFunction_KIK.TabIndex = 7;
+            chartFunction_KIK.Text = "A";
             // 
             // labelResult_KIK
             // 
