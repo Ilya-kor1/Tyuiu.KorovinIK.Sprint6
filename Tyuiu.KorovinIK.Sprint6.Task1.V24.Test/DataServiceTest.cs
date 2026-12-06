@@ -5,16 +5,16 @@ namespace Tyuiu.KorovinIK.Sprint6.Task1.V24.Test
     public sealed class DataServiceTest
     {
         [TestMethod]
-        public void GetMassFunction_ReturnsRoundedValuesFromMinusFiveToFive()
+        public void GetMassFunction()
         {
-            var dataService = new DataService();
+            DataService ds = new DataService();
             double[] expected =
             {
                 -0.62, -16.79, -17.77, -6.30, -5.04, -6.00,
                 -7.85, -2.43, 5.91, 4.33, -11.82
             };
 
-            double[] actual = dataService.GetMassFunction(-5, 5);
+            double[] actual = ds.GetMassFunction(-5, 5);
 
             CollectionAssert.AreEqual(expected, actual);
         }
