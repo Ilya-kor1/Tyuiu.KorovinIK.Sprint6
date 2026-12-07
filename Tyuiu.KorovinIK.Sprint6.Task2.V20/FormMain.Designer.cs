@@ -28,9 +28,9 @@ namespace Tyuiu.KorovinIK.Sprint6.Task2.V20
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             groupBoxCondition_KIK = new GroupBox();
             labelCondition_KIK = new Label();
             groupBoxInput_KIK = new GroupBox();
@@ -159,24 +159,23 @@ namespace Tyuiu.KorovinIK.Sprint6.Task2.V20
             // 
             // chartFunction_KIK
             // 
-            chartArea1.AxisX.IsLabelAutoFit = false;
-            chartArea1.AxisX.LabelStyle.Angle = 1;
-            chartArea1.AxisX.LabelStyle.Interval = 0D;
-            chartArea1.Name = "ChartArea1";
-            chartFunction_KIK.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            chartFunction_KIK.Legends.Add(legend1);
+            chartArea2.AxisX.IsLabelAutoFit = false;
+            chartArea2.AxisX.LabelStyle.Angle = 1;
+            chartArea2.AxisX.LabelStyle.Interval = 0D;
+            chartArea2.Name = "ChartArea1";
+            chartFunction_KIK.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            chartFunction_KIK.Legends.Add(legend2);
             chartFunction_KIK.Location = new Point(181, 27);
             chartFunction_KIK.Name = "chartFunction_KIK";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series1.IsVisibleInLegend = false;
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chartFunction_KIK.Series.Add(series1);
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series2.IsVisibleInLegend = false;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            chartFunction_KIK.Series.Add(series2);
             chartFunction_KIK.Size = new Size(480, 405);
             chartFunction_KIK.TabIndex = 7;
-            chartFunction_KIK.Text = "A";
             // 
             // labelResult_KIK
             // 
