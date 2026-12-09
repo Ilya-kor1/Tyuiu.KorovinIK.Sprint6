@@ -1,6 +1,5 @@
-using System.Globalization;
+using System.IO;
 using tyuiu.cources.programming.interfaces.Sprint6;
-
 namespace Tyuiu.KorovinIK.Sprint6.Task7.V15.Lib
 {
     public class DataService : ISprint6Task7V15
@@ -9,29 +8,39 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15.Lib
         {
             string[] lines = File.ReadAllLines(path);
             int rows = lines.Length;
-            char[] separators = [';', ','];
-            int columns = lines[0].Split(separators).Length;
-            int[,] matrix = new int[rows, columns];
 
-            for (int row = 0; row < rows; row++)
+            char[] separators = new char[] { ';', ',' };
+
+            int cols = lines[0].Split(separators).Length;
+
+            int[,] matrix = new int[rows, cols];
+
+            for (int i = 0; i < rows; i++)
             {
-                string[] values = lines[row].Split(separators);
+                string[] values = lines[i].Split(separators);
 
-                for (int column = 0; column < columns; column++)
+                for (int j = 0; j < cols; j++)
                 {
-                    matrix[row, column] = int.Parse(values[column]);
+                    if (j < values.Length)
+                    {
+                        matrix[i, j] = Convert.ToInt32(values[j]);
+                    }
+                    else
+                    {
+                        matrix[i, j] = 0;
+                    }
                 }
             }
 
-            const int targetColumn = 6;
-
-            for (int row = 0; row < rows; row++)
+            int xCol = 6;
+            if (cols > xCol)
             {
-                int value = matrix[row, targetColumn];
-
-                if (value < 10 && value % 3 == 0)
+                for (int i = 0; i < rows; i++)
                 {
-                    matrix[row, targetColumn] = 3;
+                    if (matrix[i, xCol] < 10 && matrix[i, xCol] % 3 == 0)
+                    {
+                        matrix[i, xCol] = 3;
+                    }
                 }
             }
 
