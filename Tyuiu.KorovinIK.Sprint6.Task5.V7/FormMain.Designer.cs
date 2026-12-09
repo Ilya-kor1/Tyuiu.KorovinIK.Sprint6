@@ -1,6 +1,6 @@
 namespace Tyuiu.KorovinIK.Sprint6.Task5.V7
 {
-    partial class FormMain
+    partial class FormMain_KIK
     {
         /// <summary>
         ///  Required designer variable.
@@ -147,7 +147,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task5.V7
             dataGridViewNums_KIK.Size = new Size(310, 439);
             dataGridViewNums_KIK.TabIndex = 1;
             // 
-            // FormMain
+            // FormMain_KIK
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -158,8 +158,9 @@ namespace Tyuiu.KorovinIK.Sprint6.Task5.V7
             Controls.Add(buttonCalculate_KIK);
             Controls.Add(groupBoxCondition_KIK);
             MinimumSize = new Size(990, 420);
-            Name = "FormMain";
+            Name = "FormMain_KIK";
             Text = "Спринт 6 | Таск 5 | Вариант 7 | Коровин И. К.";
+            Load += FormMain_Load;
             ((System.ComponentModel.ISupportInitialize)chartFunction_KIK).EndInit();
             groupBoxCondition_KIK.ResumeLayout(false);
             groupBoxCondition_KIK.PerformLayout();

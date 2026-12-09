@@ -21,19 +21,19 @@ namespace Tyuiu.KorovinIK.Sprint6.Task3.V13
         };
         private void buttonCalculate_KIK_Click(object sender, EventArgs e)
         {
-            int rowCount = mtrx.GetLength(0);
-            int columnCount = mtrx.GetLength(1);
+            int rows = mtrx.GetLength(0);
+            int columns = mtrx.GetLength(1);
 
-            int[] sortedRows = Enumerable.Range(0, rowCount)
+            int[] sortedRows = Enumerable.Range(0, rows)
                 .OrderBy(row => mtrx[row, 1])
                 .ToArray();
 
-            dataGridViewResult_KIK.ColumnCount = columnCount;
-            dataGridViewResult_KIK.RowCount = rowCount;
+            dataGridViewResult_KIK.ColumnCount = columns;
+            dataGridViewResult_KIK.RowCount = rows;
 
-            for (int row = 0; row < rowCount; row++)
+            for (int row = 0; row < rows; row++)
             {
-                for (int column = 0; column < columnCount; column++)
+                for (int column = 0; column < columns; column++)
                 {
                     dataGridViewResult_KIK.Rows[row].Cells[column].Value =
                         mtrx[sortedRows[row], column];

@@ -1,9 +1,9 @@
 using Tyuiu.KorovinIK.Sprint6.Task5.V7.Lib;
 namespace Tyuiu.KorovinIK.Sprint6.Task5.V7
 {
-    public partial class FormMain : Form
+    public partial class FormMain_KIK : Form
     {
-        public FormMain()
+        public FormMain_KIK()
         {
             InitializeComponent();
         }
@@ -43,6 +43,11 @@ namespace Tyuiu.KorovinIK.Sprint6.Task5.V7
         private void buttonHelp_KIK_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Таск 5 выполнил студент группы ИСТНБ-26-1 Коровин Илья Константинович", "Справка");
+        }
+
+        private void FormMain_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
