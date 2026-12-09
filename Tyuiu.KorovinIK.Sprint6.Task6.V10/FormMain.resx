@@ -120,9 +120,6 @@
   <metadata name="toolTip_KIK.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>268, 17</value>
   </metadata>
-  <metadata name="toolTip_KIK.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>268, 17</value>
-  </metadata>
   <data name="labelCondition_KIK.Text" xml:space="preserve">
     <value>Дан файл InPutFileTask6V10.txt, который может находиться в любой папке.
 Откройте файл через диалог выбора файла и отобразите его содержимое в поле «Ввод».

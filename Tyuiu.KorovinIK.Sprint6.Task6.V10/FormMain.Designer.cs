@@ -85,7 +85,7 @@
             buttonHelp_KIK.Name = "buttonHelp_KIK";
             buttonHelp_KIK.Size = new Size(137, 46);
             buttonHelp_KIK.TabIndex = 2;
-            buttonHelp_KIK.Text = "О программе ";
+            buttonHelp_KIK.Text = "?";
             buttonHelp_KIK.UseVisualStyleBackColor = true;
             buttonHelp_KIK.Click += buttonHelp_KIK_Click;
             // 
