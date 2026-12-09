@@ -6,7 +6,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
     public partial class FormMain_KIK : Form
     {
         private readonly DataService dataService = new();
-        private int[,]? inputMatrix;
+        private string? inputFilePath;
         private int[,]? resultMatrix;
 
         public FormMain_KIK()
@@ -28,23 +28,24 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
                 return;
             }
 
+            string path = openFileDialogTask_KIK.FileName;
             int[,] matrix;
             try
             {
-                matrix = DataService.LoadMatrix(openFileDialogTask_KIK.FileName);
+                matrix = LoadMatrix(path);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or OverflowException)
             {
                 MessageBox.Show(this, ex.Message, "Не удалось открыть файл", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            ShowInputMatrix(matrix);
+            ShowInputMatrix(matrix, path);
         }
 
-        private void ShowInputMatrix(int[,] matrix)
+        private void ShowInputMatrix(int[,] matrix, string path)
         {
-            inputMatrix = matrix;
+            inputFilePath = path;
             resultMatrix = null;
             FillMatrix(dataGridViewFunction_KIK, matrix);
             SetMatrixSize(dataGridViewResult_KIK, matrix.GetLength(0), matrix.GetLength(1));
@@ -54,12 +55,22 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
 
         private void buttonResulte_KIK_Click(object? sender, EventArgs e)
         {
-            if (inputMatrix == null)
+            if (inputFilePath == null)
             {
                 return;
             }
 
-            resultMatrix = dataService.GetMatrix(inputMatrix);
+            try
+            {
+                resultMatrix = dataService.GetMatrix(inputFilePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException
+                or OverflowException or IndexOutOfRangeException)
+            {
+                MessageBox.Show(this, ex.Message, "Не удалось обработать матрицу", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             FillMatrix(dataGridViewResult_KIK, resultMatrix);
             buttonSaveFile_KIK.Enabled = true;
         }
@@ -91,6 +102,38 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
         {
             using FormAbout formAbout = new();
             formAbout.ShowDialog(this);
+        }
+
+        private static int[,] LoadMatrix(string path)
+        {
+            string[] lines = File.ReadAllLines(path);
+            if (lines.Length == 0)
+            {
+                throw new FormatException("В CSV-файле нет строк с данными.");
+            }
+
+            int columns = lines[0].Split(';').Length;
+            if (columns < 7)
+            {
+                throw new FormatException("В матрице должно быть не меньше семи столбцов.");
+            }
+
+            int[,] matrix = new int[lines.Length, columns];
+            for (int row = 0; row < lines.Length; row++)
+            {
+                string[] values = lines[row].Split(';');
+                if (values.Length != columns)
+                {
+                    throw new FormatException($"В строке {row + 1} должно быть {columns} значений.");
+                }
+
+                for (int column = 0; column < columns; column++)
+                {
+                    matrix[row, column] = int.Parse(values[column]);
+                }
+            }
+
+            return matrix;
         }
 
         private static void SetMatrixSize(DataGridView grid, int rows, int columns)
