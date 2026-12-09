@@ -55,8 +55,8 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
 
         private void buttonInfo_KIK_Click(object? sender, EventArgs e)
         {
-            using FormAbout formAbout = new();
-            formAbout.ShowDialog(this);
+            MessageBox.Show(this, "Спринт 6. Задание 7. Вариант 15. Выполнил Коровин И. К.",
+                "О программе", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void buttonOpenFail_KIK_Click(object? sender, EventArgs e)
