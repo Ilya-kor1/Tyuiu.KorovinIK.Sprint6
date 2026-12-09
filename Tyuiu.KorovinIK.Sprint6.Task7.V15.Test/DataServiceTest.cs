@@ -21,7 +21,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15.Test
                 for (int column = 0; column < result.GetLength(1); column++)
                 {
                     int expected = column == 6 ? expectedColumn[row] : int.Parse(values[column]);
-                    Assert.AreEqual(expected, result[row, column]);
+                    Assert.AreEqual(expected, result[row, column]); 
                 }
             }
         }
