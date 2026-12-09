@@ -29,16 +29,17 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15.Test
         public TestContext TestContext { get; set; } = null!;
 
         [TestMethod]
-        [DataRow(-12, 3)]
-        [DataRow(0, 3)]
-        [DataRow(9, 3)]
-        [DataRow(8, 8)]
-        [DataRow(10, 10)]
-        [DataRow(12, 12)]
-        public void GetMatrixChangesOnlyMatchingValuesInSeventhColumn(int value, int expected)
+        [DataRow(-12, 3, ';')]
+        [DataRow(0, 3, ';')]
+        [DataRow(9, 3, ';')]
+        [DataRow(8, 8, ';')]
+        [DataRow(10, 10, ';')]
+        [DataRow(12, 12, ';')]
+        [DataRow(-12, 3, ',')]
+        public void GetMatrixChangesOnlyMatchingValuesInSeventhColumn(int value, int expected, char separator)
         {
             string path = Path.Combine(TestContext.TestRunDirectory!, $"matrix-{Guid.NewGuid():N}.csv");
-            string input = $"0;0;0;0;0;0;{value};0";
+            string input = string.Join(separator, 0, 0, 0, 0, 0, 0, value, 0);
             File.WriteAllText(path, input);
 
             int[,] result = new DataService().GetMatrix(path);

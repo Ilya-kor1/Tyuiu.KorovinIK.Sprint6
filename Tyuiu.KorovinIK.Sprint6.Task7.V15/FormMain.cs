@@ -112,7 +112,8 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
                 throw new FormatException("В CSV-файле нет строк с данными.");
             }
 
-            int columns = lines[0].Split(';').Length;
+            char[] separators = [';', ','];
+            int columns = lines[0].Split(separators).Length;
             if (columns < 7)
             {
                 throw new FormatException("В матрице должно быть не меньше семи столбцов.");
@@ -121,7 +122,7 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15
             int[,] matrix = new int[lines.Length, columns];
             for (int row = 0; row < lines.Length; row++)
             {
-                string[] values = lines[row].Split(';');
+                string[] values = lines[row].Split(separators);
                 if (values.Length != columns)
                 {
                     throw new FormatException($"В строке {row + 1} должно быть {columns} значений.");

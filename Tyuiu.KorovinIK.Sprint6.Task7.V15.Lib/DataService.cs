@@ -9,12 +9,13 @@ namespace Tyuiu.KorovinIK.Sprint6.Task7.V15.Lib
         {
             string[] lines = File.ReadAllLines(path);
             int rows = lines.Length;
-            int columns = lines[0].Split(';').Length;
+            char[] separators = [';', ','];
+            int columns = lines[0].Split(separators).Length;
             int[,] matrix = new int[rows, columns];
 
             for (int row = 0; row < rows; row++)
             {
-                string[] values = lines[row].Split(';');
+                string[] values = lines[row].Split(separators);
 
                 for (int column = 0; column < columns; column++)
                 {
